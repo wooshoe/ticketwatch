@@ -1,0 +1,38 @@
+{
+  "_embedded": {
+    "events": [
+      {
+        "name": "FVDED In The Park 2027 - Weekend General Admission",
+        "id": "FG-cuoqa68x3uyy0zr2",
+        "url": "https://fvdedinthepark.frontgatetickets.com/event/cuoqa68x3uyy0zr2",
+        "dates": {"start": {"localDate": "2027-07-09"}, "status": {"code": "onsale"}},
+        "sales": {"public": {"startDateTime": "2026-11-01T18:00:00Z"}},
+        "priceRanges": [{"type": "standard", "currency": "CAD", "min": 329.99, "max": 329.99}]
+      },
+      {
+        "name": "FVDED In The Park 2027 - Weekend GA+",
+        "id": "FG-ulj6q1ugpbyeaio5",
+        "url": "https://fvdedinthepark.frontgatetickets.com/event/ulj6q1ugpbyeaio5",
+        "dates": {"start": {"localDate": "2027-07-09"}, "status": {"code": "onsale"}},
+        "sales": {"public": {"startDateTime": "2026-11-01T18:00:00Z"}},
+        "priceRanges": [{"type": "standard", "currency": "CAD", "min": 359.99, "max": 359.99}]
+      },
+      {
+        "name": "FVDED In The Park 2027 - Weekend VIP",
+        "id": "FG-wv3zqrua1isne22s",
+        "url": "https://fvdedinthepark.frontgatetickets.com/event/wv3zqrua1isne22s",
+        "dates": {"start": {"localDate": "2027-07-09"}, "status": {"code": "onsale"}},
+        "sales": {"public": {"startDateTime": "2026-11-01T18:00:00Z"}},
+        "priceRanges": [{"type": "standard", "currency": "CAD", "min": 469.99, "max": 469.99}]
+      },
+      {
+        "name": "Some Other Festival 2028",
+        "id": "FG-other",
+        "url": "https://other.frontgatetickets.com/event/x",
+        "dates": {"start": {"localDate": "2028-05-01"}, "status": {"code": "onsale"}},
+        "sales": {"public": {"startDateTime": "2026-11-01T18:00:00Z"}}
+      }
+    ]
+  },
+  "page": {"totalPages": 1, "number": 0}
+}

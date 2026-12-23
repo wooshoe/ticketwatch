@@ -1,0 +1,22 @@
+# Global TicketWatch settings. Per-event settings live in config/events/*.yaml.
+report_timezone: America/Los_Angeles
+user_agent: "TicketWatch/1.0 (personal weekly price monitor)"
+
+http:
+  timeout_seconds: 20
+  max_retries: 3
+  backoff_base_seconds: 2
+
+fx:
+  # Bank of Canada Valet API: free, no key, official daily rates (business days).
+  provider: bank_of_canada
+  url: https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?recent=1
+  stale_after_days: 7
+
+discovery_api:
+  # Ticketmaster Discovery API (free key). Covers Ticketmaster, Front Gate, Universe, TM Resale.
+  base_url: https://app.ticketmaster.com/discovery/v2/events.json
+  page_size: 50
+
+data_dir: data
+reports_dir: reports

@@ -1,0 +1,81 @@
+event_id: fvded_2027
+event_name: FVDED in the Park 2027
+short_name: FVDED 2027
+year: 2027
+enabled: true
+location: Holland Park, Surrey, BC, Canada
+timezone: America/Vancouver
+start_date: "2027-07-09"
+end_date: "2027-07-11"
+monitoring_start: "2026-12-23"
+monitoring_end: "2027-07-11"
+
+# discovery_api = Ticketmaster Discovery API (authorized, free key).
+provider: discovery_api
+provider_options:
+  keyword: FVDED
+  country_code: CA
+  source: frontgate
+
+official_url: https://www.fvdedinthepark.com/
+ticket_url: https://fvdedinthepark.frontgatetickets.com/
+approved_domains:
+  - fvdedinthepark.com
+  - fvdedinthepark.frontgatetickets.com
+  - frontgatetickets.com
+  - ticketmaster.com
+  - ticketmaster.ca
+known_ticket_urls:
+  - https://fvdedinthepark.frontgatetickets.com/event/cuoqa68x3uyy0zr2
+  - https://fvdedinthepark.frontgatetickets.com/event/ulj6q1ugpbyeaio5
+  - https://fvdedinthepark.frontgatetickets.com/event/wv3zqrua1isne22s
+
+source_currency: CAD
+display_currencies: [CAD, USD]
+quantity: 2
+group_sizes: [1, 2, 4]
+categories: [GA, "GA+", VIP]
+target_prices: {}
+
+# Manually verified checkout breakdowns (CAD, per ticket). Used as the fee model
+# for labelled estimates, because the API reports face-value ranges only.
+reference_observations:
+  observed_at: "2026-12-23T11:00:00-08:00"
+  source: manual check of official Front Gate pages
+  offers:
+    - name: Weekend GA
+      category: GA
+      date_set: weekend
+      url: https://fvdedinthepark.frontgatetickets.com/event/cuoqa68x3uyy0zr2
+      base: "329.99"
+      fees: {fmf_fee: "12.00", service_fee: "67.79"}
+      tax: "20.49"
+      total: "430.27"
+    - name: Weekend GA+
+      category: "GA+"
+      date_set: weekend
+      url: https://fvdedinthepark.frontgatetickets.com/event/ulj6q1ugpbyeaio5
+      base: "359.99"
+      fees: {fmf_fee: "12.00", service_fee: "71.81"}
+      tax: "22.19"
+      total: "465.99"
+    - name: Weekend VIP
+      category: VIP
+      date_set: weekend
+      url: https://fvdedinthepark.frontgatetickets.com/event/wv3zqrua1isne22s
+      base: "469.99"
+      fees: {fmf_fee: "12.00", service_fee: "86.55"}
+      tax: "28.43"
+      total: "596.97"
+
+monitor:
+  single_day: true
+  multi_day: true
+  price_changes: true
+  restocks: true
+  payment_plans: true
+  promotions: true
+notifications:
+  telegram: true
+  email: true
+  weekly_summary: true

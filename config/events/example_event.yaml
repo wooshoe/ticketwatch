@@ -1,0 +1,48 @@
+# Template for a future event. Placeholder URLs. Keep disabled until configured.
+event_id: example_festival_2027
+event_name: Example Festival 2027
+year: 2027
+enabled: false
+location: Seattle, WA
+timezone: America/Los_Angeles
+start_date: "2027-08-14"
+end_date: "2027-08-15"
+monitoring_start: "2027-01-01"
+monitoring_end: "2027-08-15"
+provider: discovery_api
+provider_options:
+  keyword: Example Festival
+  country_code: US
+  source: ticketmaster
+official_url: https://example.com
+ticket_url: https://example.com/tickets
+approved_domains: [example.com]
+known_ticket_urls: []
+source_currency: USD
+display_currencies: [USD, CAD]
+quantity: 2
+group_sizes: [1, 2]
+categories: [GA, "GA+", VIP]
+target_prices: {}
+monitor:
+  single_day: true
+  multi_day: true
+  price_changes: true
+  restocks: true
+  payment_plans: true
+  promotions: true
+notifications:
+  telegram: true
+  email: true
+  weekly_summary: true
+
+# For a site that permits automated reading, use the generic HTML adapter instead:
+# provider: generic_html
+# provider_options:
+#   page_access_permitted: true      # set only after confirming the site's terms allow it
+#   permission_note: "Written permission from ... on YYYY-MM-DD"
+#   offer_selector: ".ticket"
+#   name_selector: ".ticket-name"
+#   price_selector: ".ticket-price"
+#   status_selector: ".ticket-status"
+#   link_selector: "a"

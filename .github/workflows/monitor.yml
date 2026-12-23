@@ -1,0 +1,82 @@
+name: TicketWatch monitor
+
+on:
+  schedule:
+    - cron: '15 9 * * 1'            # Mondays 9:15 AM Pacific
+      timezone: America/Los_Angeles  # GitHub adjusts for daylight saving
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: dry-run never writes or sends; check is a live run
+        type: choice
+        options: [dry-run, check, test-notifications]
+        default: dry-run
+      event_id:
+        description: Optional event_id filter (blank = all enabled events)
+        type: string
+        required: false
+
+concurrency:
+  group: ticketwatch-monitor
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # commit data/ and reports/ back to the repo; nothing else
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Scheduled runs always do a live check; manual runs use the chosen mode.
+      MODE: ${{ github.event_name == 'schedule' && 'check' || inputs.mode }}
+      TRIGGER: ${{ github.event_name == 'schedule' && 'schedule' || 'manual' }}
+      EVENT_ID: ${{ inputs.event_id }}
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Run TicketWatch
+        id: run
+        continue-on-error: true
+        env:
+          TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: |
+          python -m ticketwatch --mode "$MODE" --trigger "$TRIGGER" ${EVENT_ID:+--event "$EVENT_ID"}
+
+      - name: Commit history (live checks only)
+        if: always() && env.MODE == 'check'
+        run: |
+          git config user.name "ticketwatch-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data reports
+          if git diff --cached --quiet; then echo "No data changes"; exit 0; fi
+          git commit -m "TicketWatch data $(date -u +%Y-%m-%dT%H:%MZ)"
+          # Rebase onto any newer data instead of overwriting it. GITHUB_TOKEN pushes
+          # do not trigger workflows, so there is no recursive run.
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((i * 5))
+          done
+          echo "::error::Could not push data after 3 attempts"; exit 1
+
+      - name: Mark incomplete runs
+        if: steps.run.outcome != 'success'
+        run: |
+          echo "::error::TicketWatch run was incomplete (source failure, delivery failure or test failure). See the log above."
+          exit 1
